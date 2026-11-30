@@ -67,8 +67,8 @@ export function NewRunPage() {
     "fundamentals",
   ]);
   const [provider, setProvider] = useStickyState("provider", "openai");
-  const [shallow, setShallow] = useStickyState("shallow", "gpt-5.6-luna");
-  const [deep, setDeep] = useStickyState("deep", "gpt-5.6-sol");
+  const [shallow, setShallow] = useStickyState("shallow", "gpt-6-luna");
+  const [deep, setDeep] = useStickyState("deep", "gpt-6-sol");
   const [depth, setDepth] = useStickyState("depth", 1);
   const [language, setLanguage] = useStickyState("language", "English");
   // Provider-specific thinking depth. Mirrors the CLI's Step 8.

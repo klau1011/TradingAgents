@@ -9,16 +9,15 @@ def _model_ids(mode: str) -> list[str]:
     return [model_id for _, model_id in get_model_options("openai", mode)]
 
 
-def test_gpt_5_6_models_are_available_for_their_roles():
+def test_gpt_6_models_are_available_for_their_roles():
     quick_models = _model_ids("quick")
     deep_models = _model_ids("deep")
 
-    assert {"gpt-5.6-luna", "gpt-5.6-terra"} <= set(quick_models)
-    assert {"gpt-5.6-sol", "gpt-5.6-terra"} <= set(deep_models)
-    assert "gpt-5.6-sol" not in quick_models
-    assert "gpt-5.6-luna" not in deep_models
-    assert "gpt-5.4" not in deep_models
-    assert "gpt-5.2" not in deep_models
+    assert {"gpt-6-luna", "gpt-6.1-terra"} <= set(quick_models)
+    assert {"gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-terra"} <= set(deep_models)
+    assert "gpt-6.2-astra" not in quick_models
+    assert "gpt-6-luna" not in deep_models
+    assert not [m for m in quick_models + deep_models if m.startswith("gpt-5")]
 
 
 def test_current_openai_defaults_remain_available():

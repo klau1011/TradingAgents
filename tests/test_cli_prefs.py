@@ -23,7 +23,7 @@ SAVED = {
     "research_depth": 3,
     "llm_provider": "openai",
     "quick_think_llm": "gpt-5.6-mini",
-    "deep_think_llm": "gpt-5.6",
+    "deep_think_llm": "gpt-6-sol",
 }
 
 
@@ -60,7 +60,7 @@ def test_a_model_that_no_longer_exists_is_dropped():
     # gpt-5.4 is still accepted by config, but is no longer in the picker's list.
     kept = sanitize({**SAVED, "quick_think_llm": "gpt-5.4"}, "stock")
     assert "quick_think_llm" not in kept
-    assert kept["deep_think_llm"] == "gpt-5.6"  # the valid sibling survives
+    assert kept["deep_think_llm"] == "gpt-6-sol"  # the valid sibling survives
 
 
 @pytest.mark.unit

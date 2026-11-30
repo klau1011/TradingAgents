@@ -97,21 +97,15 @@ MODEL_OPTIONS: ProviderModeOptions = {
     "openai": {
         "quick": [
             ("GPT-6 Luna - Fast, high-volume and cost-efficient", "gpt-6-luna"),
-            ("GPT-5.4 Mini", "gpt-5.4-mini"),
-            ("GPT-5.4 Nano", "gpt-5.4-nano"),
-            ("GPT-5.5", "gpt-5.5"),
-            ("GPT-5.6 Luna - Previous-gen fast tier", "gpt-5.6-luna"),
-            ("GPT-5.6 Terra - Balances intelligence and cost", "gpt-5.6-terra"),
+            ("GPT-6.1 Terra - Fast, efficient visual reasoning and writing", "gpt-6.1-terra"),
             ("Custom model ID", "custom"),
         ],
         "deep": [
+            ("GPT-6.2 Sol - Everyday work and agents at scale", "gpt-6.2-sol"),
+            ("GPT-6.2 Astra - Most capable, hardest projects", "gpt-6.2-astra"),
+            ("GPT-6.1 Terra - Fast, efficient visual reasoning and writing", "gpt-6.1-terra"),
             ("GPT-6 Sol - Complex reasoning and analysis", "gpt-6-sol"),
-            ("GPT-5.6 Sol", "gpt-5.6-sol"),
-            ("GPT-5.6 Terra", "gpt-5.6-terra"),
-            ("GPT-5.5 Pro", "gpt-5.5-pro"),
             ("GPT-6 Astra - Hardest multi-step reasoning", "gpt-6-astra"),
-            ("GPT-5.6 - Previous-gen reasoning (Sol)", "gpt-5.6"),
-            ("GPT-5.5 - Earlier frontier, 1M context", "gpt-5.5"),
             ("Custom model ID", "custom"),
         ],
     },
@@ -241,7 +235,8 @@ def get_model_options(provider: str, mode: str) -> list[ModelOption]:
 # menu, and the explicit ID of a model listed under a shorter name. Known to
 # validation so a config naming one runs without an unknown-model warning.
 LEGACY_MODELS: dict[str, list[str]] = {
-    "openai": ["gpt-5.4"],
+    "openai": ["gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro",
+               "gpt-5.6", "gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"],
     "xai": ["grok-4.20-0309-reasoning", "grok-4.20-0309-non-reasoning",
             "grok-4.20-multi-agent-0309"],
     "deepseek": ["deepseek-v4-flash"],
